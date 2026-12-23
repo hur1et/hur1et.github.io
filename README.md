@@ -11,12 +11,14 @@ A static, English-language academic profile hosted on GitHub Pages.
 
 ## Zotero publication list
 
-The website is prepared for a public, closed-membership Zotero group with public library reading enabled. In `publications.js`, set the numeric `groupId` and add a title and eight-character collection key for each public publication category, in the intended display order. Only explicitly configured collections are requested; do not include private reading notes or unpublished work.
+The [JWpublications group](https://www.zotero.org/groups/6808326/jwpublications/library) is the source of the publication list. It is a public group with closed membership and public library reading enabled. Add only publication metadata intended for display; do not copy private notes or unpublished work.
 
-The loader uses the Zotero Web API v3 collection items/top endpoint, with `format=bib`, `style=apa-cv`, `linkwrap=1` and `locale=en-US`. Zotero formats citations and orders them newest first within each category. Empty categories are omitted. On errors or before configuration, the public PDF CV remains available. No API credentials are required or stored. The formatted bibliography endpoint has a limit of 150 items per request; revisit the retrieval approach if a collection grows beyond this.
+Create collections in Zotero using the headings you want on the website (for example Journal Articles, Book Chapters, Research Reports, Conference Contributions). Collections appear automatically, in alphabetical order; empty categories are omitted. An item in multiple collections appears once, in the first matching category. Items without a collection appear under Other publications (or without a category heading when there are no collections).
+
+The loader reads paginated Web API v3 collection metadata and top-level items with `include=data,bib`, `style=apa-cv`, `linkwrap=1`, `locale=en-US`, `sort=date` and `direction=desc`. Zotero formats the entries; entries retain newest-first date order within each category. Notes, annotations and attachments are excluded. The public PDF CV remains available on errors and when the group is empty. No API credentials are required or stored.
 
 References: [Zotero groups](https://www.zotero.org/support/groups), [Web API v3](https://www.zotero.org/support/dev/web_api/v3/basics), [APA CV CSL](https://github.com/citation-style-language/styles/blob/master/apa-cv.csl).
 
 ## Preview locally
 
-Run `python3 -m http.server 8000` from the repository root and visit `http://localhost:8000`. Verify navigation, layout at mobile and desktop widths, PDF link, and (after configuring Zotero) citation formatting, empty collections and the error fallback.
+Run `python3 -m http.server 8000` from the repository root and visit `http://localhost:8000`. Verify navigation, layout at mobile and desktop widths, PDF link, and citation formatting, empty collections and the error fallback.
