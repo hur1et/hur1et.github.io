@@ -7,7 +7,10 @@
   const apiBase = "https://api.zotero.org/groups/" + groupId;
   const status = document.getElementById("publication-status");
   const list = document.getElementById("publication-list");
-  const source = document.getElementById("publication-source");
+  const toc = document.getElementById("publication-toc");
+  const categories = document.getElementById("publication-categories");
+  const retrieved = document.getElementById("publication-retrieved");
+  const date = document.getElementById("publication-date");
 
   // Copy only safe citation markup; never insert fetched HTML directly into the page.
   const allowed = new Set(["DIV", "SPAN", "I", "EM", "B", "STRONG", "SUP", "SUB", "A", "BR"]);
@@ -61,8 +64,8 @@
   function render(collections, items) {
     const names = new Map(collections.map(collection => [collection.key, collection.data.name]));
     const ordered = [...names.entries()].sort((a, b) => a[1].localeCompare(b[1], "en"));
-    const groups = new Map(ordered.map(([key, title]) => [key, {title, entries: []}]));
-    const unfiled = {title: "Other publications", entries: []};
+    const groups = new Map(ordered.map(([key, title]) => [key, {id: "collection-" + key, title, entries: []}]));
+    const unfiled = {id: "other-publications", title: "Other publications", entries: []};
     const excluded = new Set(["note", "attachment", "annotation"]);
     let missing = false;
     for (const item of items) {
@@ -77,19 +80,31 @@
       (firstGroup ? groups.get(firstGroup[0]) : unfiled).entries.push(citation);
     }
     const sections = [];
+    const categoryLinks = [];
     for (const group of [...groups.values(), unfiled]) {
       if (!group.entries.length) continue;
       const section = document.createElement("section");
       section.className = "bibliography-group";
       if (ordered.length) {
-        const heading = document.createElement("h3");
+        const heading = document.createElement("h2");
+        heading.id = group.id;
         heading.textContent = group.title;
+        section.setAttribute("aria-labelledby", group.id);
         section.append(heading);
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = "#" + group.id;
+        link.textContent = group.title;
+        item.append(link);
+        categoryLinks.push(item);
       }
       section.append(...group.entries);
       sections.push(section);
     }
     list.replaceChildren(...sections);
+    categories.replaceChildren(...categoryLinks);
+    toc.hidden = !categoryLinks.length;
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
     if (missing) showStatus("Some publications could not be formatted.");
     else if (!sections.length) showStatus("No publications have been added to the Zotero library yet.");
     else status.hidden = true;
@@ -97,11 +112,6 @@
 
   async function loadPublications() {
     status.textContent = "Loading publications…";
-    const link = document.createElement("a");
-    link.href = "https://www.zotero.org/groups/6808326/jwpublications/library";
-    link.textContent = "Zotero publication library";
-    source.append("Source: ", link);
-    source.hidden = false;
     try {
       const [collections, items] = await Promise.all([
         getAll("/collections"),
@@ -111,6 +121,10 @@
         })
       ]);
       render(collections, items);
+      const now = new Date();
+      date.dateTime = now.toISOString().slice(0, 10);
+      date.textContent = new Intl.DateTimeFormat("en-GB", {day: "numeric", month: "long", year: "numeric", timeZone: "UTC"}).format(now);
+      retrieved.hidden = false;
     } catch (error) {
       console.warn("Publication list could not be loaded:", error);
       showStatus("The publication list is temporarily unavailable.");
