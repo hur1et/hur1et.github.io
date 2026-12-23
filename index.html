@@ -1,73 +1,93 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Julius Weiske</title>
-
-  <style>
-    body {
-      max-width: 720px;
-      margin: 80px auto;
-      padding: 0 24px;
-      font-family: Arial, sans-serif;
-      line-height: 1.6;
-      color: #222;
-    }
-
-    h1 {
-      margin-bottom: 0;
-    }
-
-    .subtitle {
-      margin-top: 4px;
-      color: #555;
-    }
-
-    nav {
-      margin: 32px 0;
-    }
-
-    a {
-      color: #222;
-    }
-
-    nav a {
-      margin-right: 20px;
-    }
-
-    section {
-      margin-top: 40px;
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Julius Weiske | Political Communication &amp; Computational Social Science</title>
+  <meta name="description" content="Julius Weiske, political communication researcher at Friedrich Schiller University Jena. Research in political judgment, democratic resilience and computational social science.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Julius Weiske | Academic profile">
+  <meta property="og:description" content="Research in political communication, political psychology and computational social science.">
+  <meta property="og:url" content="https://hur1et.github.io/">
+  <link rel="canonical" href="https://hur1et.github.io/">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Person","name":"Julius Weiske","url":"https://hur1et.github.io/","affiliation":{"@type":"CollegeOrUniversity","name":"Friedrich Schiller University Jena"},"sameAs":["https://github.com/hur1et","https://www.linkedin.com/in/julius-weiske-b56161339/"]}
+  </script>
+  <script src="publications.js" defer></script>
 </head>
-
 <body>
-
-  <h1>Julius Weiske</h1>
-
-  <p class="subtitle">
-    Political Communication · Political Psychology · Computational Social Science
-  </p>
-
-  <nav>
-    <a href="/cv.pdf">CV</a>
-    <a href="https://github.com/hur1et">GitHub</a>
-    <a href="mailto:julius.weiske@uni-jena.de">Email</a>
-  </nav>
-
-  <section>
-    <p>
-      I am a social scientist working at the intersection of political communication,
-      political psychology and computational social science.
-    </p>
-
-    <p>
-      My research interests include political judgment, information integrity,
-      democratic resilience and the societal effects of AI.
-    </p>
-  </section>
-
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="#top">Julius Weiske</a>
+    <nav aria-label="Main navigation">
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#software">Software</a>
+      <a href="cv.pdf">CV</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="intro" id="top" aria-labelledby="name">
+      <p class="affiliation">Friedrich Schiller University Jena, Germany</p>
+      <h1 id="name">Julius Weiske</h1>
+      <p class="subtitle">Political Communication · Political Psychology · Computational Social Science</p>
+      <p class="lead">I study political judgment, information integrity and democratic resilience, with a particular interest in the role of digital media and AI.</p>
+      <p>I am a master's student in Political Communication at Friedrich Schiller University Jena. My work combines experimental and survey research, computational analysis of digital communication, and the development of research software.</p>
+      <div class="contact-links">
+        <a href="cv.pdf">Curriculum vitae (PDF)</a>
+        <a href="https://github.com/hur1et">GitHub</a>
+        <a href="https://www.linkedin.com/in/julius-weiske-b56161339/">LinkedIn</a>
+        <a href="mailto:julius.weiske@uni-jena.de">Email</a>
+      </div>
+    </section>
+    <section id="research" aria-labelledby="research-title">
+      <h2 id="research-title">Research</h2>
+      <div class="research-grid">
+        <article>
+          <h3>Political judgment and ideological bias</h3>
+          <p>Experimental research on ideological bias in evidence evaluation, judgment competence and the measurement of political reasoning.</p>
+          <a href="https://github.com/hur1et/ba-thesis">Bachelor's thesis materials</a>
+        </article>
+        <article>
+          <h3>Digital political communication</h3>
+          <p>Computational analysis of populist communication on social media, including research on Telegram in the 2025 German federal election context.</p>
+        </article>
+        <article>
+          <h3>AI and information integrity</h3>
+          <p>Research interests in credibility perceptions of AI-generated journalism and the societal implications of AI-mediated communication.</p>
+        </article>
+      </div>
+      <p class="methods"><strong>Methods:</strong> experimental and survey design, quantitative analysis, signal detection theory, computational text analysis, research software.</p>
+    </section>
+    <section id="publications" aria-labelledby="pub-title">
+      <h2 id="pub-title">Publications and conference contributions</h2>
+      <p id="publication-status" role="status">A list of publications and conference contributions is available in the <a href="cv.pdf">curriculum vitae</a>.</p>
+      <div id="publication-list"></div>
+      <p id="publication-source" hidden></p>
+      <noscript><p>Automatic publication updates require JavaScript.</p></noscript>
+    </section>
+    <section id="software" aria-labelledby="software-title">
+      <h2 id="software-title">Research software</h2>
+      <div class="software-list">
+        <article>
+          <h3><a href="https://github.com/hur1et/formr.org">formr</a></h3>
+          <p>Contributions to an open-source platform for complex online studies and survey workflows.</p>
+        </article>
+        <article>
+          <h3><a href="https://github.com/hur1et/faktomat-live-tool">Fakt-o-Mat Live</a></h3>
+          <p>An interactive science communication tool for exploring ideological bias in evidence evaluation.</p>
+        </article>
+        <article>
+          <h3><a href="https://github.com/hur1et/social-sim-tool">Social Simulation Tool</a></h3>
+          <p>A web-based research tool for exploring LLM-based agent-based social simulations.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>Julius Weiske · Jena, Germany</span>
+    <a href="mailto:julius.weiske@uni-jena.de">Contact</a>
+  </footer>
 </body>
 </html>
