@@ -1,6 +1,6 @@
 # Julius Weiske — academic website
 
-A static, English-language academic profile hosted on GitHub Pages.
+A minimal static, English-language academic profile and bibliography hosted on GitHub Pages.
 
 ## Maintenance
 
@@ -11,7 +11,7 @@ A static, English-language academic profile hosted on GitHub Pages.
 
 ## Zotero publication list
 
-The [JWpublications group](https://www.zotero.org/groups/6808326/jwpublications/library) is the source of the publication list. It is a public group with closed membership and public library reading enabled. Add only publication metadata intended for display; do not copy private notes or unpublished work.
+The dedicated `publications.html` page uses a dynamically generated contents list and displays the successful API retrieval date. The [JWpublications group](https://www.zotero.org/groups/6808326/jwpublications/library) is the source of the publication list. It is a public group with closed membership and public library reading enabled. Add only publication metadata intended for display; do not copy private notes or unpublished work.
 
 Create collections in Zotero using the headings you want on the website (for example Journal Articles, Book Chapters, Research Reports, Conference Contributions). Collections appear automatically, in alphabetical order; empty categories are omitted. An item in multiple collections appears once, in the first matching category. Items without a collection appear under Other publications (or without a category heading when there are no collections).
 
